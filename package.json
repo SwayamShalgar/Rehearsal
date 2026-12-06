@@ -1,0 +1,51 @@
+{
+  "name": "rehearsal",
+  "productName": "Rehearsal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local AI file organizer with previews and recovery history",
+  "main": "main.cjs",
+  "scripts": {
+    "icons": "node make-icon.cjs",
+    "prestart": "npm run icons",
+    "start": "electron .",
+    "dist:win": "npm run icons && electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "sharp": "^0.34.0"
+  },
+  "build": {
+    "appId": "com.rehearsal.desktop",
+    "productName": "Rehearsal",
+    "asar": true,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "package.json",
+      "main.cjs",
+      "preload.cjs",
+      "engine.cjs",
+      "renderer.js",
+      "index.html",
+      "style.css",
+      "assets/icon.png",
+      "assets/icon.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico",
+      "artifactName": "Rehearsal-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

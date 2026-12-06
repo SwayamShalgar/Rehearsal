@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'; img-src 'self' data:"
+  >
+
+  <title>Rehearsal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <img
+          src="assets/icon.png"
+          alt=""
+          width="54"
+          height="54"
+        >
+
+        <div>
+          <strong>REHEARSAL</strong>
+          <small>Preview. Approve. Apply.</small>
+        </div>
+      </div>
+
+      <span class="badge">LOCAL AI · v1.0</span>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">
+        YOUR FILES. YOUR FINAL SAY.
+      </p>
+
+      <h1>
+        A little order.<br>
+        A lot more control.
+      </h1>
+
+      <p>Review every move before it happens.</p>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>Local AI</h2>
+
+        <button id="check" class="secondary">
+          Check AI
+        </button>
+      </div>
+
+      <p id="health" role="status">
+        Checking Ollama…
+      </p>
+
+      <p class="note">
+        Uses qwen2.5:3b on this computer.
+        Model availability does not guarantee GPU loading;
+        use CPU mode if needed.
+      </p>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>01 · Choose a folder</h2>
+
+        <button id="choose" class="secondary">
+          Choose folder ↗
+        </button>
+      </div>
+
+      <p id="folder" class="path">
+        No folder selected
+      </p>
+
+      <label for="prompt">
+        WHAT WOULD YOU LIKE TO CHANGE?
+      </label>
+
+      <textarea
+        id="prompt"
+        maxlength="1000"
+        placeholder="Organize these files by type."
+      ></textarea>
+
+      <div class="row wrap">
+        <div>
+          <button
+            class="chip"
+            data-prompt="Organize these files by type."
+          >
+            Group by type
+          </button>
+
+          <button
+            class="chip"
+            data-prompt="Group these files by their exact extensions."
+          >
+            Group by extension
+          </button>
+        </div>
+
+        <label class="cpu">
+          <input id="cpu" type="checkbox">
+          CPU mode
+        </label>
+      </div>
+
+      <div class="row wrap">
+        <p class="note">
+          Top-level files only · Up to 1,000 files ·
+          2 GB/file · 10 GB/plan.<br>
+          Folders, links, dot-prefixed files and known
+          system files are skipped.
+        </p>
+
+        <button id="plan" disabled>
+          Generate preview →
+        </button>
+      </div>
+    </section>
+
+    <div
+      id="message"
+      role="status"
+      aria-live="polite"
+    >
+      Choose a folder to begin.
+    </div>
+
+    <div id="work" hidden>
+      <div id="progressText"></div>
+      <progress id="progress" max="100"></progress>
+    </div>
+
+    <section id="skipSection" hidden>
+      <details open>
+        <summary id="skipCount">
+          Skipped entries
+        </summary>
+
+        <p class="note">
+          These entries will not be moved.
+        </p>
+
+        <ul id="skipList"></ul>
+      </details>
+    </section>
+
+    <section id="preview" hidden>
+      <div class="row">
+        <h2>02 · Review your moves</h2>
+        <span id="count" class="badge"></span>
+      </div>
+
+      <p id="explanation"></p>
+      <p id="output" class="path"></p>
+
+      <div class="row">
+        <label>
+          <input id="all" type="checkbox" checked>
+          Select all
+        </label>
+
+        <span class="note">
+          Uncheck any files you want to keep in place.
+        </span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>MOVE</th>
+              <th>BEFORE</th>
+              <th>AFTER</th>
+              <th>SIZE</th>
+            </tr>
+          </thead>
+
+          <tbody id="moves"></tbody>
+        </table>
+      </div>
+
+      <div class="end">
+        <button id="apply">
+          Approve selected moves →
+        </button>
+      </div>
+    </section>
+
+    <section>
+      <div class="row">
+        <h2>03 · Activity &amp; recovery</h2>
+
+        <button id="refresh" class="secondary">
+          Refresh
+        </button>
+      </div>
+
+      <div id="history"></div>
+    </section>
+
+    <footer>
+      Only your request and extension counts go to local
+      Ollama. History stays on this computer.
+      Close files before moving or undoing them.
+      Empty output folders are kept after undo.
+    </footer>
+  </main>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
